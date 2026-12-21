@@ -26,6 +26,7 @@ lb config \
   --iso-publisher "moon" \
   --bootappend-live "boot=live components quiet splash username=moon hostname=moon locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Sao_Paulo"
 cp -r "$HERE/overlay/config/." config/
+chmod +x config/hooks/live/*.hook.chroot config/includes.chroot/usr/local/bin/*
 lb build 2>&1 | tee "$HERE/build.log"
 mv ./*.iso "$HERE/moon.iso"
 sha256sum "$HERE/moon.iso" > "$HERE/moon.iso.sha256"
