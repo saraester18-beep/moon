@@ -1,0 +1,9 @@
+#!/bin/bash
+# Logo no canto esquerdo da barra superior (extensão Logo Menu, versão compatível com o GNOME 48)
+D=/usr/share/gnome-shell/extensions/logomenu@aryan_k
+cd /tmp && git clone -q https://github.com/Aryan20/Logomenu.git lm || exit 0
+cd lm && git checkout -q e2a2034 || exit 0
+mkdir -p "$D" && cp -r Resources PrefsLib constants.js display_module.js selection.js extension.js prefs.js metadata.json stylesheet.css schemas "$D"/ || exit 0
+glib-compile-schemas "$D/schemas" || echo "AVISO: schemas do Logo Menu"
+rm -rf /tmp/lm
+exit 0

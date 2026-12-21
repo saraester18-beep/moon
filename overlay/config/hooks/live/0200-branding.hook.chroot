@@ -1,0 +1,34 @@
+#!/bin/bash
+# Marca moon, idioma, nomes dos apps, instalador, splash de boot e login
+export DEBIAN_FRONTEND=noninteractive
+sed -i 's/^NAME=.*/NAME="moon"/; s/^PRETTY_NAME=.*/PRETTY_NAME="moon 1.0"/' /usr/lib/os-release || true
+printf 'moon 1.0 \\n \\l\n\n' > /etc/issue
+echo "moon 1.0" > /etc/issue.net
+# idiomas
+sed -i 's/^# *\(pt_BR.UTF-8\)/\1/; s/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen
+locale-gen || true
+update-locale LANG=pt_BR.UTF-8 || true
+# nomes dos apps no Dock e na loja (sobrescritas em /usr/local, sobrevivem a atualizações)
+mkdir -p /usr/local/share/applications
+ren(){ s="/usr/share/applications/$1"; [ -f "$s" ] || return 0; sed '/^Name\[/d; /^GenericName\[/d; s/^Name=.*/Name='"$2"'/' "$s" > "/usr/local/share/applications/$1"; }
+ren org.gnome.Nautilus.desktop Seeker
+ren org.gnome.Software.desktop "Loja de Apps"
+ren org.gnome.Settings.desktop Ajustes
+ren org.gnome.TextEditor.desktop Notas
+ren org.gnome.Console.desktop Terminal
+# instalador gráfico (Calamares) com a marca moon
+for d in /etc/calamares/branding/*/; do
+  [ -f "${d}branding.desc" ] && sed -i 's/Debian GNU\/Linux/moon/g; s/Debian/moon/g' "${d}branding.desc"
+  [ -f "${d}logo.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}logo.png"
+  [ -f "${d}icon.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}icon.png"
+done
+# GRUB do sistema instalado
+if [ -f /etc/default/grub ]; then
+  sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="moon"/; s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
+fi
+# splash de boot (Plymouth)
+plymouth-set-default-theme moon || true
+# tela de login (GDM)
+dconf update || true
+update-initramfs -u || true
+exit 0

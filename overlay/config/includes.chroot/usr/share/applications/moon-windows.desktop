@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Programas do Windows
+Comment=Executa programas do Windows (Wine e Bottles)
+Exec=/usr/local/bin/moon-windows
+Icon=wine
+Terminal=true
+Categories=System;Utility;

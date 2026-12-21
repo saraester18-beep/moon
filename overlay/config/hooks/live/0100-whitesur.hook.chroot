@@ -1,0 +1,13 @@
+#!/bin/bash
+# Tema WhiteSur (visual macOS). O instalador exige "logname"; dentro do build nao ha login, entao simulamos.
+printf '#!/bin/sh\necho root\n' > /usr/local/bin/logname; chmod +x /usr/local/bin/logname
+export HOME=/root
+cd /tmp
+(git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git && cd WhiteSur-gtk-theme && ./install.sh -c Light -c Dark -l) || echo "AVISO: tema GTK nao instalado"
+(git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git && cd WhiteSur-icon-theme && ./install.sh -d /usr/share/icons) || echo "AVISO: icones nao instalados"
+(git clone --depth 1 https://github.com/vinceliuice/WhiteSur-cursors.git && cd WhiteSur-cursors && ./install.sh) || echo "AVISO: cursores nao instalados"
+[ -d /root/.local/share/icons/WhiteSur-cursors ] && mv /root/.local/share/icons/WhiteSur-cursors /usr/share/icons/ || true
+# libadwaita (apps do GNOME, como o Seeker) para todos os usuarios novos
+if [ -d /root/.config/gtk-4.0 ]; then mkdir -p /etc/skel/.config && cp -a /root/.config/gtk-4.0 /etc/skel/.config/ || true; fi
+rm -rf /tmp/WhiteSur-* /usr/local/bin/logname
+exit 0

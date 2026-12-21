@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers
+Comment=Verifica e instala drivers de vídeo e Wi-Fi
+Exec=/usr/local/bin/moon-drivers
+Icon=preferences-system
+Terminal=true
+Categories=System;Settings;

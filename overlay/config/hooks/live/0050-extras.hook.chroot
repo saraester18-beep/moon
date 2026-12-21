@@ -1,0 +1,26 @@
+#!/bin/bash
+# Programas do dia a dia, loja, Wine e drivers. Pacote ausente é apenas pulado.
+export DEBIAN_FRONTEND=noninteractive
+dpkg --add-architecture i386 || true
+apt-get update || true
+inst(){ for p in "$@"; do apt-get install -y "$p" || echo "AVISO: pacote pulado: $p"; done; }
+# escritório, e-mail, mídia
+inst libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gnome libreoffice-l10n-pt-br hunspell-pt-br
+inst thunderbird thunderbird-l10n-pt-br firefox-esr-l10n-pt-br vlc
+inst gstreamer1.0-libav gstreamer1.0-plugins-ugly gstreamer1.0-plugins-bad
+inst gnome-disk-utility gnome-system-monitor gnome-calculator gnome-text-editor file-roller fonts-inter
+# impressoras e scanners
+inst cups system-config-printer printer-driver-all sane-airscan simple-scan
+# drivers e firmwares (Wi-Fi, Bluetooth, áudio, vídeo, microcódigo)
+inst firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-misc-nonfree firmware-amd-graphics firmware-intel-sound firmware-sof-signed
+inst intel-microcode amd64-microcode
+inst mesa-vulkan-drivers mesa-va-drivers va-driver-all vdpau-driver-all intel-media-va-driver
+inst nvidia-detect fwupd
+# loja: dados de apps do Debian + ícones
+inst appstream apt-config-icons apt-config-icons-hidpi
+# programas do Windows (Wine) e AppImage
+inst wine wine64 wine32:i386 libwine libwine:i386 fonts-wine winetricks cabextract p7zip-full unzip
+inst libfuse2t64
+# Flathub (milhares de apps, incluindo Bottles, Steam, Lutris)
+flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo || echo "AVISO: Flathub nao adicionado"
+exit 0

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=moon
+Description=Tela de inicialização do moon
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/moon
+ScriptFile=/usr/share/plymouth/themes/moon/moon.script

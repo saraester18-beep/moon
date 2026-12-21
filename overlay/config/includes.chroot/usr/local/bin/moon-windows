@@ -1,0 +1,9 @@
+#!/bin/bash
+# moon: programas do Windows. Abre o Bottles (instala na primeira vez, precisa de internet).
+APP=com.usebottles.bottles
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+if ! flatpak info "$APP" >/dev/null 2>&1; then
+  echo "Instalando o Bottles (gerenciador de programas do Windows). Aguarde..."
+  flatpak install --user -y --noninteractive flathub "$APP" || { echo "Falha. Verifique a internet."; read -r -p "Enter para fechar."; exit 1; }
+fi
+exec flatpak run "$APP"

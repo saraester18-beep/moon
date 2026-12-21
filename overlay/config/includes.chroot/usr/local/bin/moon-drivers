@@ -1,0 +1,16 @@
+#!/bin/bash
+# moon: verifica e instala drivers extras (NVIDIA e Broadcom Wi-Fi)
+echo "== moon · drivers =="
+sudo apt update
+if lspci | grep -qi nvidia; then
+  echo; echo "Placa NVIDIA detectada. Recomendação:"; nvidia-detect 2>/dev/null || true
+  read -r -p "Instalar o driver proprietário da NVIDIA? [s/N] " r
+  if [[ "$r" =~ ^[sS]$ ]]; then sudo apt install -y linux-headers-amd64 nvidia-driver firmware-misc-nonfree && echo "Pronto. Reinicie o computador."; fi
+fi
+if lspci | grep -qi broadcom; then
+  echo; echo "Wi-Fi Broadcom detectado."
+  read -r -p "Instalar o driver broadcom-sta? [s/N] " r
+  if [[ "$r" =~ ^[sS]$ ]]; then sudo apt install -y linux-headers-amd64 broadcom-sta-dkms && echo "Pronto. Reinicie o computador."; fi
+fi
+echo; echo "Atualizações de firmware (fwupd):"; sudo fwupdmgr refresh --force 2>/dev/null; sudo fwupdmgr get-updates 2>/dev/null || true
+echo; read -r -p "Pressione Enter para fechar."

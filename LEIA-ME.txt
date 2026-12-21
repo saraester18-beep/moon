@@ -1,0 +1,41 @@
+moon - sistema operacional criativo (CREATIVE OPERATING SYSTEM)
+Base Debian 13 + GNOME, visual macOS, instalador gráfico, loja de apps e suporte a programas do Windows.
+
+== 1. GERAR A ISO (na nuvem, grátis) ==
+ 1) Crie uma conta em github.com e um repositório novo (deixe PÚBLICO: repositórios privados têm só 500 MB para guardar a ISO, que é maior).
+ 2) Envie TODO o conteúdo desta pasta (inclusive a pasta oculta .github).
+    Pelo navegador: "Add file > Upload files", arraste tudo.
+ 3) Aba "Actions" > "Gerar ISO do moon" > "Run workflow".
+ 4) Espere 60 a 120 minutos. Baixe "moon-iso" em Artifacts (zip com moon.iso).
+    Se falhar, baixe o build.log (ou abra o log da etapa) e me envie as últimas 40 linhas.
+ Localmente: em Debian 12/13 ou Docker: sudo bash build-moon.sh
+
+== 2. TESTAR (sempre antes de instalar no PC) ==
+ VirtualBox/VMware/QEMU: 4 GB de RAM, 40 GB de disco, EFI ligado, ISO no leitor óptico.
+ Entre no modo live (usuário "moon"), teste Wi-Fi, som, Seeker, Loja de Apps.
+
+== 3. INSTALAR NO PC ==
+ 1) Grave moon.iso num pen drive (8 GB+) com Rufus (modo DD) ou balenaEtcher.
+ 2) Faça backup dos seus arquivos. Desative o Secure Boot se o pen drive não iniciar.
+ 3) Inicie pelo pen drive e abra "Install moon" (Calamares). Escolha idioma, disco e usuário.
+    - Para manter o Windows: escolha "Instalar ao lado" (ou crie uma partição antes).
+    - "Apagar o disco" remove TUDO do disco escolhido.
+ 4) Reinicie e retire o pen drive.
+
+== 4. DRIVERS ==
+ Já incluídos: firmwares de Wi-Fi (Intel, Realtek, Atheros, Broadcom), Bluetooth, áudio (SOF),
+ microcódigo Intel/AMD, vídeo Intel/AMD (Mesa), impressoras e scanners.
+ Placas NVIDIA usam o driver livre (nouveau). Para o driver oficial: abra "Drivers" no menu
+ (ou rode moon-drivers). Wi-Fi Broadcom antigo também é tratado ali.
+
+== 5. LOJA DE APPS E PROGRAMAS DO WINDOWS ==
+ - "Loja de Apps": apps do Debian + Flathub (Steam, Spotify, Discord, OBS, GIMP e milhares de outros).
+ - Arquivos .deb e .AppImage funcionam. Arquivos .exe abrem pelo Wine.
+ - "Programas do Windows" (Bottles): instala na 1ª vez (precisa de internet) e gerencia versões do Wine,
+   instaladores e jogos. Para jogos, instale Steam (Proton) ou Lutris pela Loja.
+ Limites: muitos programas do Windows funcionam, mas não todos (Adobe CC, Office 365 e jogos com
+ anti-cheat costumam falhar). Para esses, use dual boot ou uma VM.
+
+== 6. DETALHES ==
+ - Seeker = gerenciador de arquivos. Super+Q fecha a janela. Tema: moon-tema claro | escuro.
+ - Logo na barra do topo vem de uma extensão do GNOME: se não aparecer, é a parte mais sensível do kit.
