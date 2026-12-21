@@ -1,0 +1,26 @@
+name: Gerar ISO do moon
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af || true
+          df -h /
+      - name: Construir a ISO (Debian 13)
+        run: docker run --rm --privileged -v "$PWD":/work -w /work debian:trixie bash build-moon.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moon-iso
+          path: |
+            moon.iso
+            moon.iso.sha256
+            build.log
+          compression-level: 0
+          retention-days: 7
