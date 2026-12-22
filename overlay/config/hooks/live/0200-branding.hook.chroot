@@ -22,6 +22,11 @@ for d in /etc/calamares/branding/*/; do
   [ -f "${d}logo.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}logo.png"
   [ -f "${d}icon.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}icon.png"
 done
+# INSTALADOR: o Calamares do Debian tenta baixar o grub dentro do sistema novo (sem internet/repositorio, falha).
+# Como o grub ja vem no moon, remove essa etapa de download (BIOS e UEFI).
+for f in $(grep -rlE "apt-get.*install.*grub-(efi-amd64|pc)" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null); do
+  sed -i -E 's#^(.*apt-get[^|;\&]*install[^|;\&]*grub-(efi-amd64|pc))\b.*$#echo " * grub ja incluido no moon (sem baixar pacotes)"#' "$f"
+done
 # atalho do instalador: "Instalar moon" com o ícone do moon
 for f in /usr/share/applications/*.desktop; do
   if grep -q 'Exec=.*calamares' "$f"; then

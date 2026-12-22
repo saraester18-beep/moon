@@ -45,3 +45,5 @@ gnome-software
 gnome-software-plugin-flatpak
 packagekit
 zenity
+grub-common
+grub2-common
