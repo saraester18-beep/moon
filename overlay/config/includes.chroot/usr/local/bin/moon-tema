@@ -1,8 +1,8 @@
 #!/bin/bash
 # moon: alterna o tema. Uso: moon-tema claro | escuro
 case "$1" in
-  escuro) G=WhiteSur-Dark; I=WhiteSur-dark; S=prefer-dark;;
-  claro)  G=WhiteSur-Light; I=WhiteSur-light; S=default;;
+  escuro) G=WhiteSur-Dark; I=moon-icons-dark; S=prefer-dark;;
+  claro)  G=WhiteSur-Light; I=moon-icons; S=default;;
   *) echo "Uso: moon-tema claro|escuro"; exit 1;;
 esac
 gsettings set org.gnome.desktop.interface gtk-theme "$G"

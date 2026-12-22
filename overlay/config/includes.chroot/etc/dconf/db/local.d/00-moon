@@ -1,7 +1,7 @@
 [org/gnome/desktop/interface]
 gtk-theme='WhiteSur-Light'
-icon-theme='WhiteSur-light'
-cursor-theme='WhiteSur-cursors'
+icon-theme='moon-icons'
+cursor-theme='moon-cursors'
 font-name='Inter 10'
 document-font-name='Inter 10'
 color-scheme='default'
@@ -31,7 +31,7 @@ two-finger-scrolling-enabled=true
 
 [org/gnome/shell]
 enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com','dash-to-dock@micxgx.gmail.com','appindicatorsupport@rgcjonas.gmail.com','logomenu@aryan_k']
-favorite-apps=['org.gnome.Nautilus.desktop','firefox-esr.desktop','thunderbird.desktop','org.gnome.TextEditor.desktop','vlc.desktop','org.gnome.Console.desktop','org.gnome.Software.desktop','org.gnome.Settings.desktop']
+favorite-apps=['org.gnome.Nautilus.desktop','firefox-esr.desktop','thunderbird.desktop','org.gnome.TextEditor.desktop','org.gnome.Console.desktop','org.gnome.Software.desktop','org.gnome.Settings.desktop']
 
 [org/gnome/shell/extensions/user-theme]
 name='WhiteSur-Light'
@@ -39,8 +39,17 @@ name='WhiteSur-Light'
 [org/gnome/shell/extensions/dash-to-dock]
 dock-position='BOTTOM'
 extend-height=false
-dock-fixed=true
-dash-max-icon-size=48
+dock-fixed=false
+autohide=true
+intellihide=true
+intellihide-mode='FOCUS_APPLICATION_WINDOWS'
+autohide-in-fullscreen=false
+require-pressure-to-show=false
+show-delay=0.1
+hide-delay=0.2
+animation-time=0.2
+dash-max-icon-size=36
+icon-size-fixed=true
 show-apps-at-top=true
 show-trash=true
 show-mounts=true

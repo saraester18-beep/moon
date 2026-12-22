@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ajustes do Dock
+Comment=Posição, tamanho e comportamento do Dock
+Exec=/usr/local/bin/moon-dock
+Icon=preferences-desktop
+Terminal=false
+Categories=Settings;DesktopSettings;

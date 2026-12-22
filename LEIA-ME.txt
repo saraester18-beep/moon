@@ -39,3 +39,20 @@ Base Debian 13 + GNOME, visual macOS, instalador gráfico, loja de apps e suport
 == 6. DETALHES ==
  - Seeker = gerenciador de arquivos. Super+Q fecha a janela. Tema: moon-tema claro | escuro.
  - Logo na barra do topo vem de uma extensão do GNOME: se não aparecer, é a parte mais sensível do kit.
+
+== 7. NOVIDADES DA VERSÃO 2 ==
+ - Ao iniciar pelo pen drive/ISO, aparece "Bem-vindo ao moon": Instalar ou Experimentar.
+   O atalho "Instalar moon" também fica no menu de aplicativos.
+ - Ícones originais do moon: Seeker, Loja de Apps, E-mail, Ajustes, Terminal, Notas e instalador.
+ - Cursor de carregamento: uma lua girando (substitui a roda de espera).
+ - Dock pequeno e discreto, escondido por padrão: ao maximizar uma janela ela ocupa a tela toda
+   por cima do Dock; encoste o mouse na borda de baixo para ele aparecer.
+ - "Ajustes do Dock" (menu de apps ou comando moon-dock): posição (embaixo/esquerda/direita),
+   tamanho (pequeno/médio/grande), esconder sozinho ou sempre visível, e área de ativação.
+   Observação: o Dock aparece onde ele fica; para aparecer em qualquer ponto da borda,
+   responda "Sim" à última pergunta do moon-dock.
+
+== 8. COMO ATUALIZAR UM REPOSITÓRIO JÁ CRIADO ==
+ Extraia este zip, abra o repositório > Add file > Upload files e arraste o conteúdo
+ (build-moon.sh, LEIA-ME.txt, overlay). Arquivos com o mesmo nome são substituídos.
+ A pasta .github não precisa ser enviada de novo. Depois: Actions > Gerar ISO do moon > Run workflow.

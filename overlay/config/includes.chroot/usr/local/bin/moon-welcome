@@ -1,0 +1,12 @@
+#!/bin/bash
+# Assistente de boas-vindas: aparece só no modo live (pen drive / ISO)
+grep -q 'boot=live' /proc/cmdline || exit 0
+sleep 3
+r=$(zenity --list --radiolist --title="Bem-vindo ao moon" --width=440 --height=270 \
+  --text="O que você quer fazer?" --column="" --column="Opção" \
+  TRUE "Instalar o moon neste computador" FALSE "Experimentar sem instalar") || exit 0
+case "$r" in
+  Instalar*)
+    f=$(grep -l 'Exec=.*calamares' /usr/share/applications/*.desktop 2>/dev/null | head -1)
+    if [ -n "$f" ]; then gio launch "$f"; else sudo -E calamares; fi ;;
+esac

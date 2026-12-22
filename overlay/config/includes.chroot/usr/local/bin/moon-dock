@@ -1,0 +1,17 @@
+#!/bin/bash
+# moon: ajustes do Dock (posição, tamanho, comportamento)
+S=org.gnome.shell.extensions.dash-to-dock
+pos=$(zenity --list --radiolist --title="Dock · posição" --text="Onde fica o Dock?" --column="" --column="Opção" TRUE "Embaixo" FALSE "Esquerda" FALSE "Direita") || exit 0
+case "$pos" in Esquerda) P=LEFT;; Direita) P=RIGHT;; *) P=BOTTOM;; esac
+tam=$(zenity --list --radiolist --title="Dock · tamanho" --text="Tamanho dos ícones:" --column="" --column="Opção" TRUE "Pequeno" FALSE "Médio" FALSE "Grande") || exit 0
+case "$tam" in Médio) T=44;; Grande) T=56;; *) T=36;; esac
+modo=$(zenity --list --radiolist --title="Dock · comportamento" --text="Como o Dock se comporta?" --column="" --column="Opção" TRUE "Esconder sozinho (janelas ocupam a tela toda)" FALSE "Sempre visível") || exit 0
+if zenity --question --title="Dock · ativação" --text="Mostrar o Dock ao encostar o mouse em QUALQUER ponto da borda da tela?\n(Não: só onde o Dock fica)"; then E=true; else E=false; fi
+gsettings set $S dock-position "$P"
+gsettings set $S dash-max-icon-size "$T"
+gsettings set $S extend-height "$E"
+if [[ "$modo" == Esconder* ]]; then
+  gsettings set $S dock-fixed false; gsettings set $S autohide true; gsettings set $S intellihide true
+else
+  gsettings set $S dock-fixed true; gsettings set $S autohide false; gsettings set $S intellihide false
+fi

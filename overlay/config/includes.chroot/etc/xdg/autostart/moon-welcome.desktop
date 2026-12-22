@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Boas-vindas moon
+Exec=/usr/local/bin/moon-welcome
+OnlyShowIn=GNOME;
+NoDisplay=true

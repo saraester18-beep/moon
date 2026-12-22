@@ -22,6 +22,20 @@ for d in /etc/calamares/branding/*/; do
   [ -f "${d}logo.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}logo.png"
   [ -f "${d}icon.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}icon.png"
 done
+# atalho do instalador: "Instalar moon" com o ícone do moon
+for f in /usr/share/applications/*.desktop; do
+  if grep -q 'Exec=.*calamares' "$f"; then
+    n=$(basename "$f")
+    sed '/^Name\[/d; /^GenericName\[/d; s/^Name=.*/Name=Instalar moon/; s/^Icon=.*/Icon=moon-installer/' "$f" > "/usr/local/share/applications/$n"
+  fi
+done
+# ícones do moon: versão para o tema escuro
+if [ -d /usr/share/icons/moon-icons ]; then
+  rm -rf /usr/share/icons/moon-icons-dark && cp -a /usr/share/icons/moon-icons /usr/share/icons/moon-icons-dark
+  sed -i 's/^Inherits=.*/Inherits=WhiteSur-dark,hicolor/; s/^Name=.*/Name=moon-icons-dark/' /usr/share/icons/moon-icons-dark/index.theme
+fi
+# cache dos ícones e cursores do moon
+for t in moon-icons moon-icons-dark; do gtk-update-icon-cache -f -t "/usr/share/icons/$t" 2>/dev/null || true; done
 # GRUB do sistema instalado
 if [ -f /etc/default/grub ]; then
   sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="moon"/; s/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
