@@ -47,3 +47,5 @@ packagekit
 zenity
 grub-common
 grub2-common
+cryptsetup-initramfs
+keyutils

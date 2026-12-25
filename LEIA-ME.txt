@@ -56,3 +56,13 @@ Base Debian 13 + GNOME, visual macOS, instalador gráfico, loja de apps e suport
  Extraia este zip, abra o repositório > Add file > Upload files e arraste o conteúdo
  (build-moon.sh, LEIA-ME.txt, overlay). Arquivos com o mesmo nome são substituídos.
  A pasta .github não precisa ser enviada de novo. Depois: Actions > Gerar ISO do moon > Run workflow.
+
+== 9. CORREÇÕES DA VERSÃO 3 (instalador) ==
+ - Erro "calamares-bootloader-config ... código 2": o instalador tentava baixar o GRUB dentro do
+   sistema novo. Agora o GRUB já vem na ISO e essa etapa de download é removida (BIOS e UEFI).
+ - O sistema instalado passa a ter os repositórios com contrib e non-free (necessário para
+   o atalho "Drivers", NVIDIA e Wi-Fi Broadcom).
+ - O instalador (Calamares) é removido do sistema instalado, sem atalho "Instalar moon" sobrando.
+ - Incluídos cryptsetup-initramfs e keyutils: instalação com disco criptografado funciona sem internet.
+ Se uma ISO antiga der esse erro, corrija na hora, no Terminal do modo live, antes de reabrir o instalador:
+ sudo bash -c 'grep -rlE "apt-get.*install.*grub-(efi-amd64|pc)" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null | xargs -r sed -i -E "s#^(.*apt-get[^|;&]*install[^|;&]*grub-(efi-amd64|pc))\b.*\$#echo grub-ja-instalado#"'

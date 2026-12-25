@@ -27,11 +27,19 @@ done
 for f in $(grep -rlE "apt-get.*install.*grub-(efi-amd64|pc)" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null); do
   sed -i -E 's#^(.*apt-get[^|;\&]*install[^|;\&]*grub-(efi-amd64|pc))\b.*$#echo " * grub ja incluido no moon (sem baixar pacotes)"#' "$f"
 done
+# INSTALADOR (parte 2): repositorios do sistema instalado com contrib/non-free (drivers NVIDIA, Broadcom etc.)
+for f in $(grep -rlE "main non-free-firmware" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null); do
+  sed -i 's/ main non-free-firmware/ main contrib non-free non-free-firmware/g' "$f"
+done
+# INSTALADOR (parte 3): o instalador sai do sistema instalado (nao deve ficar o atalho "Instalar moon")
+[ -f /etc/calamares/modules/packages.conf ] && sed -i "/- 'calamares-settings-debian'/a\      - 'calamares'" /etc/calamares/modules/packages.conf
+# /etc/default/grub precisa existir para os modulos do instalador
+[ -f /etc/default/grub ] || { [ -f /usr/share/grub/default/grub ] && cp /usr/share/grub/default/grub /etc/default/grub; }
 # atalho do instalador: "Instalar moon" com o ícone do moon
 for f in /usr/share/applications/*.desktop; do
   if grep -q 'Exec=.*calamares' "$f"; then
     n=$(basename "$f")
-    sed '/^Name\[/d; /^GenericName\[/d; s/^Name=.*/Name=Instalar moon/; s/^Icon=.*/Icon=moon-installer/' "$f" > "/usr/local/share/applications/$n"
+    sed '/^Name\[/d; /^GenericName\[/d; s/^Name=.*/Name=Instalar moon/; s/^Icon=.*/Icon=moon-installer/; /^\[Desktop Entry\]/a TryExec=calamares' "$f" > "/usr/local/share/applications/$n"
   fi
 done
 # ícones do moon: versão para o tema escuro
