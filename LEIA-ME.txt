@@ -66,3 +66,27 @@ Base Debian 13 + GNOME, visual macOS, instalador gráfico, loja de apps e suport
  - Incluídos cryptsetup-initramfs e keyutils: instalação com disco criptografado funciona sem internet.
  Se uma ISO antiga der esse erro, corrija na hora, no Terminal do modo live, antes de reabrir o instalador:
  sudo bash -c 'grep -rlE "apt-get.*install.*grub-(efi-amd64|pc)" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null | xargs -r sed -i -E "s#^(.*apt-get[^|;&]*install[^|;&]*grub-(efi-amd64|pc))\b.*\$#echo grub-ja-instalado#"'
+
+== 10. RECURSOS DA VERSÃO 4 (sistema completo) ==
+ BÁSICO: desktop GNOME no visual moon, gerenciador de arquivos Seeker, terminal, editor de texto,
+   calculadora, captura de tela, configurações, instalador gráfico (BIOS e UEFI, Secure Boot).
+ INTERNET E REDE: Wi-Fi, Ethernet, Bluetooth, VPN (OpenVPN, WireGuard, L2TP, VPNC), acesso remoto (Remmina).
+ PRODUTIVIDADE: LibreOffice (textos, planilhas, slides), Thunderbird (e-mail), Firefox, leitor de PDF.
+ MÍDIA: VLC, codecs de áudio e vídeo, câmera (Snapshot/Cheese), impressoras e scanners.
+ LOJA: Loja de Apps (Debian + Flathub), .deb, AppImage, programas do Windows (Wine e Bottles).
+ DRIVERS: firmwares Wi-Fi/Bluetooth/áudio/vídeo, microcódigo Intel/AMD, Mesa, leitor de digital,
+   atalho "Drivers" (NVIDIA e Broadcom).
+ SEGURANÇA: firewall ligado (UFW/Gufw), AppArmor, atualizações de segurança automáticas, criptografia
+   de disco no instalador.
+ BACKUP E DISCO: Timeshift (pontos de restauração), Déjà Dup, GParted, Discos, SMART, exFAT/NTFS/Btrfs.
+ DESEMPENHO: memória comprimida (zram), controle de temperatura (thermald), perfis de energia.
+ ACESSIBILIDADE: leitor de tela (Orca), teclado na tela (Onboard), alto contraste e lupa do GNOME.
+ DESENVOLVIMENTO: gcc/make, Git, Python 3, SSH, editores, htop, fastfetch.
+ MÁQUINAS VIRTUAIS: áreas de transferência e resolução automática (SPICE, VMware, VirtualBox, QEMU).
+
+== 11. INSTALADOR (versão 5) ==
+ Páginas: Bem-vindo (idioma), Localização (fuso horário, padrão América/São Paulo), Teclado,
+ Partições (disco inteiro, ao lado de outro sistema, manual, criptografia, swap), Usuários, Resumo,
+ Instalação (com apresentação do moon) e Concluir.
+ Visual próprio do moon (logo, cores, apresentação). Requisito de espaço: 20 GB.
+ Para mudar os padrões: overlay/config/includes.chroot/usr/share/moon/calamares/
