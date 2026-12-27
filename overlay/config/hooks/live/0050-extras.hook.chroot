@@ -21,6 +21,20 @@ inst appstream apt-config-icons apt-config-icons-hidpi
 # programas do Windows (Wine) e AppImage
 inst wine wine64 wine32:i386 libwine libwine:i386 fonts-wine winetricks cabextract p7zip-full unzip
 inst libfuse2t64
+# seguranca, backup e manutencao
+inst ufw gufw apparmor apparmor-utils unattended-upgrades apt-listchanges timeshift deja-dup gparted smartmontools baobab
+# desempenho e energia (memoria comprimida, temperatura)
+inst systemd-zram-generator earlyoom thermald powertop
+# biometria, camera e acessibilidade
+inst fprintd libpam-fprintd snapshot cheese orca onboard
+# desenvolvimento e terminal
+inst build-essential git python3-pip python3-venv curl wget vim nano htop fastfetch openssh-client rsync zip unrar-free
+# redes privadas, acesso remoto e descoberta de impressoras
+inst network-manager-openvpn-gnome network-manager-vpnc-gnome network-manager-l2tp-gnome wireguard-tools openvpn remmina avahi-daemon
+# integracao com maquinas virtuais (area de transferencia, resolucao)
+inst spice-vdagent qemu-guest-agent open-vm-tools-desktop virtualbox-guest-x11
+# firewall ligado por padrao
+if [ -f /etc/ufw/ufw.conf ]; then sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf; systemctl enable ufw 2>/dev/null || true; fi
 # Flathub (milhares de apps, incluindo Bottles, Steam, Lutris)
 flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo || echo "AVISO: Flathub nao adicionado"
 exit 0

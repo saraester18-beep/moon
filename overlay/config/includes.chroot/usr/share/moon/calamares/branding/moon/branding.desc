@@ -1,0 +1,38 @@
+---
+componentName:   moon
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,620px
+windowPlacement: center
+
+strings:
+    productName:         moon
+    shortProductName:    moon
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       moon 1.0
+    shortVersionedName:  moon 1.0
+    bootloaderEntryName: moon
+    productUrl:          https://localhost/moon
+    supportUrl:          https://localhost/moon
+    knownIssuesUrl:      https://localhost/moon
+    releaseNotesUrl:     https://localhost/moon
+    donateUrl:           https://localhost/moon
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "moon-logo.png"
+    productIcon:         "moon-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#0C0C10"
+   SidebarText:              "#F5F5F7"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#0A84FF"

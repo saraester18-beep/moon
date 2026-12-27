@@ -22,6 +22,13 @@ for d in /etc/calamares/branding/*/; do
   [ -f "${d}logo.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}logo.png"
   [ -f "${d}icon.png" ] && cp /usr/share/pixmaps/moon-logo.png "${d}icon.png"
 done
+# INSTALADOR: visual moon (marca, apresentação) e padrões do Brasil (idioma, fuso de São Paulo, disco)
+if [ -d /etc/calamares ] && [ -d /usr/share/moon/calamares ]; then
+  mkdir -p /etc/calamares/branding /etc/calamares/modules
+  rm -rf /etc/calamares/branding/moon && cp -r /usr/share/moon/calamares/branding/moon /etc/calamares/branding/
+  cp /usr/share/moon/calamares/modules/*.conf /etc/calamares/modules/
+  sed -i 's/^branding:.*/branding: moon/' /etc/calamares/settings.conf
+fi
 # INSTALADOR: o Calamares do Debian tenta baixar o grub dentro do sistema novo (sem internet/repositorio, falha).
 # Como o grub ja vem no moon, remove essa etapa de download (BIOS e UEFI).
 for f in $(grep -rlE "apt-get.*install.*grub-(efi-amd64|pc)" /usr/sbin /usr/share/calamares /usr/lib/calamares 2>/dev/null); do
